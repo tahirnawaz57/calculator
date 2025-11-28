@@ -1,0 +1,116 @@
+/* General Setup */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f0f2f5;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    perspective: 1000px; /* This enables the 3D perspective */
+}
+
+/* The main calculator body */
+.calculator {
+    width: 320px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #f0f2f5;
+    /* This shadow gives the 3D casing effect */
+    box-shadow: 15px 15px 30px #bebebe, 
+                -15px -15px 30px #ffffff;
+    
+    /* 3D Transform: Tilts the calculator slightly */
+    transform: rotateX(10deg) rotateY(-10deg);
+    transition: transform 0.4s ease-out;
+}
+
+/* Flattens the calculator on hover */
+.calculator:hover {
+    transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* Display Screen Styling */
+#display {
+    width: 100%;
+    height: 60px;
+    box-sizing: border-box; /* Includes padding and border in the width */
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    padding: 20px;
+    font-size: 2rem;
+    text-align: right;
+    color: #333;
+    background: #e6e7eb;
+    /* Inset shadow makes the screen look "pushed in" */
+    box-shadow: inset 5px 5px 10px #bebebe, 
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Button Grid Layout */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* General Button Styling */
+button {
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: #f0f2f5;
+    color: #555;
+    /* This shadow gives the 3D "pushed out" button effect */
+    box-shadow: 5px 5px 10px #bebebe, 
+                -5px -5px 10px #ffffff;
+    transition: all 0.1s ease-in-out;
+}
+
+/* Button "Pressed" State */
+button:active {
+    font-size: 1.45rem; /* Makes it look like it's moving */
+    /* Inset shadow makes the button look "pushed down" */
+    box-shadow: inset 5px 5px 10px #bebebe, 
+                inset -5px -5px 10px #ffffff;
+}
+
+/* Styling for operator buttons */
+.operator {
+    background-color: #ff9f43;
+    color: white;
+    box-shadow: 5px 5px 10px #d9863a, 
+                -5px -5px 10px #ffb84c;
+}
+
+.operator:active {
+     box-shadow: inset 5px 5px 10px #d9863a, 
+                inset -5px -5px 10px #ffb84c;
+}
+
+/* Styling for the equals button */
+.equals {
+    background-color: #4cd137;
+    color: white;
+    box-shadow: 5px 5px 10px #40b32f, 
+                -5px -5px 10px #58ef3f;
+}
+
+.equals:active {
+     box-shadow: inset 5px 5px 10px #40b32f, 
+                inset -5px -5px 10px #58ef3f;
+}
+
+
+/* Grid span helpers */
+.span-2-rows {
+    grid-row: span 2;
+    height: 135px; /* (60px * 2) + 15px gap */
+}
+
+.span-2-cols {
+    grid-column: span 2;
+}
